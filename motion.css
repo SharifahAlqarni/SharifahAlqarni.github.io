@@ -1,0 +1,119 @@
+#waves { position: fixed; inset: 0; z-index: -1; pointer-events: none; }
+main { overflow-x: clip; }
+main section { padding: 32px 0 56px; }
+main h2 { text-align: center; font-size: 36px; color: var(--title); margin-bottom: 20px; }
+h3 { color: var(--title); font-size: 24px; }
+
+.intro-block { text-align: center; padding: 72px 24px 16px; }
+.intro-block h1 { font-size: clamp(2.4rem, 5vw, 4rem); color: rgba(255, 238, 255, 0.45); line-height: 1.2; }
+.intro-block h1 span { font: 500 16px 'DM Sans', sans-serif; color: var(--pink); text-transform: uppercase; white-space: nowrap; }
+.intro-block p { margin: 8px 0 0; }
+
+.stage { position: relative; height: 340px; touch-action: pan-y; }
+.ball { position: absolute; left: 50%; top: 50%; width: 280px; height: 280px; margin: -140px; padding: 64px; border-radius: 50%;
+  border: 1px solid var(--panel-border); background: #17121a; cursor: pointer;
+  transform: translate(calc(var(--d) * 340px), -30px) scale(.5); opacity: .6; transition: transform .8s ease, opacity .6s; }
+.ball[data-pos="0"] { transform: none; opacity: 1; box-shadow: 0 0 60px rgba(232,198,215,.3); }
+.ball[data-pos="2"], .ball[data-pos="out"] { opacity: 0; pointer-events: none; transform: translateY(-30px) scale(.2); }
+.ball svg { width: 100%; height: 100%; fill: none; stroke: var(--pink); stroke-width: 3; stroke-linecap: round; stroke-linejoin: round; }
+.ball[data-pos="0"] path { stroke-dasharray: 1; animation: draw-icon 1.4s ease both; }
+@keyframes draw-icon { from { stroke-dashoffset: 1; } to { stroke-dashoffset: 0; } }
+.caption { text-align: center; min-height: 100px; padding-top: 12px; }
+.caption p { margin: 4px 0 0; }
+
+#projects h2 { text-align: left; padding-left: 60px; }
+.project { display: grid; grid-template-columns: 1.1fr 1fr; gap: 48px; align-items: center; padding: 0 60px; text-decoration: none; color: var(--text); }
+.project[hidden] { display: none; }
+.window { border: 1px solid var(--panel-border); border-radius: 16px; padding: 16px; min-height: 270px; background: #100c12; transition: box-shadow .4s, transform .4s; }
+.window i { display: inline-block; width: 9px; height: 9px; margin-right: 6px; border-radius: 50%; background: var(--pink); }
+.window b { display: block; margin: 56px 0 16px; font: 700 30px 'Playfair Display', serif; color: var(--title); }
+.window span { display: block; height: 8px; width: 70%; margin-top: 10px; border-radius: 9px; background: var(--panel-border); }
+.window span:last-child { width: 45%; }
+.project:hover .window { transform: translateY(-6px); box-shadow: 0 0 50px rgba(232,198,215,.25); }
+
+.arrows { display: flex; gap: 12px; justify-content: center; margin-top: 16px; }
+#project-slider .arrows { justify-content: flex-end; padding-right: 60px; }
+.arrows button { width: 40px; height: 40px; border-radius: 50%; border: 1px solid var(--pink); background: none; color: var(--pink); font-size: 22px; cursor: pointer; }
+.arrows button:disabled { opacity: .35; cursor: default; }
+
+.flow { position: relative; height: 370px; touch-action: pan-y; }
+.cert { position: absolute; left: 50%; top: 0; width: 260px; height: 300px; margin-left: -130px; padding: 24px; display: flex; align-items: center; justify-content: center;
+  border: 1px solid var(--panel-border); border-radius: 16px; background: #17121a; transform: translateX(calc(var(--d) * 240px)) scale(.72); opacity: .7; transition: transform .7s ease, opacity .5s; cursor: pointer; }
+.cert[data-pos="2"] { transform: translateX(calc(var(--d) * 220px)) scale(.55); opacity: .4; }
+.cert[data-pos="0"] { transform: none; opacity: 1; z-index: 2; cursor: default; box-shadow: 0 0 60px rgba(232,198,215,.25); }
+.cert[data-pos="out"] { opacity: 0; pointer-events: none; transform: scale(.4); }
+.cert ul { list-style: none; margin: 0; padding: 0; text-align: center; font-size: 15px; }
+.cert li { margin: 10px 0; }
+.cert:not([data-pos="0"]) a { pointer-events: none; }
+.cert small { display: block; color: var(--pink); }
+.cert h3 { position: absolute; top: 100%; left: 0; right: 0; margin-top: 16px; text-align: center; }
+
+footer { display: flex; justify-content: center; align-items: center; gap: 40px; padding: 72px 24px 96px; }
+footer h2 { font-size: clamp(48px, 8vw, 96px); margin: 0; color: rgba(255, 238, 255, 0.45); }
+.way { display: flex; flex-direction: column; align-items: center; gap: 8px; width: 72px; font-size: 14px; text-decoration: none; }
+.way i { width: 56px; height: 56px; display: grid; place-items: center; border: 1px solid var(--pink); border-radius: 50%; }
+.way svg { width: 26px; height: 26px; fill: none; stroke: currentColor; stroke-width: 1.6; }
+.way.empty { opacity: .35; margin-bottom: 27px; }
+
+@media (max-width: 700px) {
+  .intro-block { padding-top: 32px; }
+  .intro-block h1 span { display: block; }
+  .stage { height: 260px; }
+  .ball { width: 180px; height: 180px; margin: -90px; padding: 40px; }
+  .ball[data-pos="1"] { transform: translate(calc(var(--d) * 36vw), -40px) scale(.45); }
+  #projects h2 { text-align: center; padding: 0; }
+  .project { grid-template-columns: 1fr; gap: 16px; padding: 0; text-align: center; }
+  #project-slider .arrows { justify-content: center; padding: 0; }
+  .cert { width: 220px; margin-left: -110px; }
+  .cert[data-pos="1"] { transform: translateX(calc(var(--d) * 50vw)) scale(.72); }
+  .cert[data-pos="2"] { opacity: 0; pointer-events: none; }
+  footer { flex-wrap: wrap; gap: 24px 16px; }
+  footer h2 { order: -1; width: 100%; text-align: center; }
+}
+
+.intro-waves { position: absolute; inset: 0; }
+.logo { position: relative; width: auto; height: min(38vh, 280px); max-width: 80vw; opacity: 0.65; }
+.logo .outline { fill: var(--logo); fill-opacity: 0.12; stroke: var(--logo); stroke-opacity: 0.6; stroke-width: 2; }
+.logo g { fill-rule: evenodd; }
+.logo .filled { fill: var(--logo); }
+html {
+  scrollbar-width: none;
+}
+
+html::-webkit-scrollbar {
+  display: none;
+}
+
+.dots {
+  position: fixed;
+  right: 0;
+  top: 50%;
+  transform: translateY(-50%);
+  z-index: 40;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+}
+
+.dots a {
+  padding: 7px 0 7px 12px;
+}
+
+.dots a::before {
+  content: "";
+  display: block;
+  width: 14px;
+  height: 2px;
+  background: var(--pink);
+  opacity: 0.3;
+  transition: width 0.3s, opacity 0.3s;
+}
+
+.dots a:hover::before {
+  opacity: 0.7;
+}
+
+.dots a.on::before {
+  width: 26px;
+  opacity: 1;
+}

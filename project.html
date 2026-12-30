@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Project | Sharifah Alqarni</title>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;500;700&family=DM+Sans:wght@400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main>
+    <p><a href="index.html#projects">‹ Back to projects</a></p>
+    <section class="panel">
+      <h2 id="t">Project not found</h2>
+      <p id="s"></p>
+      <a id="l" class="btn btn-outline" target="_blank" rel="noopener" hidden>View on GitHub</a>
+    </section>
+  </main>
+  <script src="projects.js"></script>
+  <script>
+    var id = new URLSearchParams(location.search).get("id");
+    PROJECTS.forEach(function (p) {
+      if (p.id !== id) return;
+      document.getElementById("t").textContent = p.title;
+      document.getElementById("s").textContent = p.summary;
+      var l = document.getElementById("l"); l.href = p.link; l.hidden = false;
+    });
+  </script>
+</body>
+</html>
