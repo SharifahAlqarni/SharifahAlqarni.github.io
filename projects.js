@@ -7,6 +7,3 @@ var PROJECTS = [
     link: "https://github.com/SharifahAlqarni/mini-siem" },
 
 ];
- /* { id: "*******", title: "*******",
-    summary: "***********",
-    link: "https://*********" }*/
