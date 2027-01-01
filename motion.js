@@ -55,9 +55,27 @@
   if (!calm) setInterval(function () { if (!paused) turnSkills(1); }, 4500);
 
   var pbox = $("project-slider");
-  pbox.innerHTML = PROJECTS.map(function (p) {
-    return '<a class="project" href="project.html?id=' + p.id + '"><div class="window"><i></i><i></i><i></i><b>' + p.title +
-      '</b><span></span><span></span></div><div><h3>' + p.title + "</h3><p>" + p.summary + "</p></div></a>";
+   pbox.innerHTML = PROJECTS.map(function (p) {
+    var pic = '<div class="window"><i></i><i></i><i></i><b>' + p.title + '</b><span></span><span></span></div>';
+    if (p.art === "siem") {
+      pic = '<div class="art siem"><header>mini-SIEM<em>SSH logs</em></header>' +
+        '<p><b>FAIL</b>5 failed logins in 1 minute</p>' +
+        '<p><b class="high">ALERT</b>brute force detected</p>' +
+        '<p><b class="warn">WARN</b>success after failures</p>' +
+        '<div class="bars">' + [30, 42, 35, 55, 40, 100, 82, 38, 28, 46].map(function (h) {
+          return '<u style="height:' + h + '%"' + (h > 80 ? ' class="high"' : '') + '></u>';
+        }).join("") + '</div></div>';
+    }
+    if (p.art === "logo") {
+      var lines = "";
+      for (var i = 0; i < 12; i++) {
+                lines += '<path d="M-800 ' + (100 + i * 6) + 'q100 ' + (95 - i * 9) + ' 200 0' + ' t200 0'.repeat(5) + '"/>';
+      }
+      pic = '<div class="art brandart"><svg class="lines" viewBox="0 0 400 270" preserveAspectRatio="none">' + lines +
+        '</svg><svg class="qs" viewBox="500 340 260 490"><path d="' + LOGO.q + '"/><path d="' + LOGO.s + '"/></svg></div>';
+    }
+    return '<a class="project" href="project.html?id=' + p.id + '">' + pic +
+      '<div><h3>' + p.title + "</h3><p>" + p.summary + "</p></div></a>";
   }).join("");
   var slides = [].slice.call(pbox.children), at = 0;
   function showProject(step) {
@@ -66,6 +84,38 @@
   }
   showProject(0);
   arrows(pbox, showProject, slides.length < 2);
+    pbox.classList.add("wait");
+  new IntersectionObserver(function (e, o) {
+    if (e[0].isIntersecting) { pbox.classList.remove("wait"); o.disconnect(); }
+  }, { threshold: 0.4 }).observe(pbox);
+    // Portfolio waves
+  var art = pbox.querySelector(".brandart");
+  if (art) {
+    var frame;
+    var drawArt = function (phase) {
+      art.querySelectorAll(".lines path").forEach(function (path, i) {
+        var d = "";
+        for (var px = 0; px <= 400; px += 10) {
+          var k = px / 100;
+          var y = 135 + Math.sin(k + phase + i * 0.09) * 38 + (i - 6) * (5 + 4 * Math.sin(k + phase * 0.5));
+          d += (px ? "L" : "M") + px + " " + y.toFixed(1);
+        }
+        path.setAttribute("d", d);
+      });
+    };
+    drawArt(0);
+    new IntersectionObserver(function (e) {
+      cancelAnimationFrame(frame);
+      if (!e[e.length - 1].isIntersecting || calm) return;
+      var start = null;
+      frame = requestAnimationFrame(function step(t) {
+        if (start === null) start = t;
+        var p = Math.min(1, (t - start) / 4000);
+        drawArt(2.5 * (1 - Math.pow(1 - p, 3)));
+        if (p < 1) frame = requestAnimationFrame(step);
+      });
+    }, { threshold: 0.4 }).observe(art);
+  }
 
   var by = {};
   CERTIFICATES.forEach(function (c) { (by[c.issuer] = by[c.issuer] || []).push(c); });
@@ -126,3 +176,4 @@
   window.addEventListener("scroll", mark, { passive: true });
   window.addEventListener("resize", mark);
   mark();
+  

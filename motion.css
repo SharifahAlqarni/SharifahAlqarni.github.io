@@ -117,3 +117,33 @@ html::-webkit-scrollbar {
   width: 26px;
   opacity: 1;
 }
+/* Project art */
+.art { height: 270px; border-radius: 16px; overflow: hidden; border: 1px solid var(--panel-border); background: #100c12; transition: transform .4s; }
+.project:hover .art { transform: translateY(-6px); }
+.siem { padding: 16px 20px; font: 14px/1.9 'DM Sans', sans-serif; text-align: left; }
+.siem header { display: flex; justify-content: space-between; color: var(--title); font: 700 18px 'Playfair Display', serif; border-bottom: 1px solid var(--panel-border); padding-bottom: 8px; margin-bottom: 10px; }
+.siem em { color: var(--pink); font: 500 13px 'DM Sans', sans-serif; }
+.siem p { margin: 0; white-space: nowrap; overflow: hidden; }
+.siem b { display: inline-block; width: 56px; color: var(--pink); }
+.siem b.high { color: #fff; }
+.siem .bars { display: flex; align-items: flex-end; gap: 6px; height: 64px; margin-top: 14px; }
+.siem u { flex: 1; background: var(--panel-border); border-radius: 3px 3px 0 0; transform-origin: bottom; animation: grow .9s ease both; }
+.siem u.high { background: var(--pink); box-shadow: 0 0 16px rgba(232, 198, 215, 0.45); }
+.siem u:nth-child(2) { animation-delay: .08s; }
+.siem u:nth-child(3) { animation-delay: .16s; }
+.siem u:nth-child(4) { animation-delay: .24s; }
+.siem u:nth-child(5) { animation-delay: .32s; }
+.siem u:nth-child(6) { animation-delay: .40s; }
+.siem u:nth-child(7) { animation-delay: .48s; }
+.siem u:nth-child(8) { animation-delay: .56s; }
+.siem u:nth-child(9) { animation-delay: .64s; }
+.siem u:nth-child(10) { animation-delay: .72s; }
+@keyframes grow { from { transform: scaleY(0); } }
+.brandart { position: relative; }
+.brandart svg { position: absolute; inset: 0; width: 100%; height: 100%; }
+.brandart .lines { fill: none; stroke: rgba(232, 198, 215, 0.3); }
+.brandart .qs { height: 76%; top: 12%; fill: #f2dbf1; fill-rule: evenodd; }
+/* Portfolio animation */
+.brandart .qs { animation: qs-in 3s ease-in both; }
+@keyframes qs-in { from { opacity: 0.05; } }
+.wait .qs, .wait .siem u { animation-play-state: paused; }
